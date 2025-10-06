@@ -1,10 +1,10 @@
 :root {
-  --primary-color: #D8BA89;
-  --secondary-color: #FFFFFF;
-  --book-color: #F0EEF1;
+  --primary-color: #d8ba89;
+  --secondary-color: #ffffff;
+  --book-color: #f0eef1;
   --book-text-color: #000000;
-  --read-status-finished: #C2E1C1;
-  --read-status-unfinished: #FAA0A0;
+  --read-status-finished: #c2e1c1;
+  --read-status-unfinished: #faa0a0;
   --light-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -36,7 +36,7 @@ body {
 
 button:hover {
   filter: brightness(0.9);
-  cursor: pointer;  
+  cursor: pointer;
 }
 
 .bookshelf {
@@ -123,7 +123,7 @@ button:hover {
 .new-book button {
   background-color: var(--primary-color);
   color: var(--secondary-color);
-  border:none;
+  border: none;
   font-size: 1.2rem;
   padding: 8px;
   border-radius: 8px;

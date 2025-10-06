@@ -26,14 +26,13 @@ function getReadStatusText(status) {
 const tableRows = document.querySelector(".bookshelf");
 
 function displayLibrary() {
-
   // Clear out all rows first in case we are refreshing our table
   tableRows.innerHTML = "";
 
-  myLibrary.forEach(book => {
+  myLibrary.forEach((book) => {
     const row = document.createElement("tr");
     row.id = book.id;
-    row.classList = "book"
+    row.classList = "book";
 
     const title = document.createElement("td");
     title.textContent = `${book.title}`;
@@ -61,7 +60,7 @@ function displayLibrary() {
     const deleteCell = document.createElement("td");
     deleteCell.classList = "delete-cell";
     const deleteButton = document.createElement("button");
-    deleteButton.type = "button"
+    deleteButton.type = "button";
     deleteButton.classList = "delete";
     const deleteIcon = document.createElement("img");
     deleteIcon.src = "assets/trash-can-outline.svg";
@@ -72,7 +71,7 @@ function displayLibrary() {
     row.appendChild(deleteCell);
 
     tableRows.appendChild(row);
-  })
+  });
 }
 
 // Placeholder books
@@ -100,7 +99,12 @@ newBookForm.addEventListener("submit", (event) => {
   const newBookAuthor = newBookDialog.querySelector("#author");
   const newBookPages = newBookDialog.querySelector("#pages");
   const newBookFinished = newBookDialog.querySelector("#finished-reading");
-  addBookToLibrary(newBookTitle.value, newBookAuthor.value, newBookPages.value, newBookFinished.checked);
+  addBookToLibrary(
+    newBookTitle.value,
+    newBookAuthor.value,
+    newBookPages.value,
+    newBookFinished.checked
+  );
   displayLibrary();
   newBookForm.reset();
   newBookDialog.close();
@@ -115,14 +119,18 @@ tableRows.addEventListener("click", (event) => {
   let libraryIndex;
   if (event.target.matches(".delete-icon")) {
     const rowToDelete = event.target.closest("tr");
-    libraryIndex = myLibrary.findIndex(book => book.id == rowToDelete.id);
+    libraryIndex = myLibrary.findIndex((book) => book.id == rowToDelete.id);
     rowToDelete.remove();
     myLibrary.splice(libraryIndex, 1);
   } else if (event.target.matches("button.is-read")) {
     const rowToToggleStatus = event.target.closest("tr");
-    libraryIndex = myLibrary.findIndex(book => book.id == rowToToggleStatus.id);
+    libraryIndex = myLibrary.findIndex(
+      (book) => book.id == rowToToggleStatus.id
+    );
     myLibrary[libraryIndex].toggleIsRead();
-    event.target.textContent = getReadStatusText(myLibrary[libraryIndex].isRead);
+    event.target.textContent = getReadStatusText(
+      myLibrary[libraryIndex].isRead
+    );
     event.target.classList.toggle("finished");
   }
 });
