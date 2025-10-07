@@ -87,23 +87,61 @@ displayLibrary();
 // Handle dialog to add new books
 const addBookButton = document.querySelector("button.add-book");
 const newBookDialog = document.querySelector("dialog.new-book");
-const newBookForm = newBookDialog.querySelector(".new-book-form");
+const newBookForm = document.querySelector(".new-book-form");
 const confirmNewBookDialog = document.querySelector("button.confirm-new-book");
 const cancelNewBookDialog = document.querySelector("button.cancel-new-book");
 
 addBookButton.addEventListener("click", () => newBookDialog.showModal());
 
+// Custom field validation
+const title = document.getElementById("title");
+function setTitleValidationErrors() {
+  if (title.validity.valueMissing) {
+    title.setCustomValidity("Please enter a Title");
+  } else {
+    title.setCustomValidity("");
+  }
+}
+title.addEventListener("input", setTitleValidationErrors);
+
+const author = document.getElementById("author");
+function setAuthorValidationErrors() {
+  if (author.validity.valueMissing) {
+    author.setCustomValidity("Please enter an Author");
+  } else {
+    author.setCustomValidity("");
+  }
+}
+author.addEventListener("input", setAuthorValidationErrors);
+
+const pages = document.getElementById("pages");
+function setPagesValidationError() {
+  if (pages.validity.valueMissing) {
+    pages.setCustomValidity("Please enter number of pages");
+  } else {
+    pages.setCustomValidity("");
+  }
+}
+pages.addEventListener("input", setPagesValidationError);
+
+// Handle submit
 newBookForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const newBookTitle = newBookDialog.querySelector("#title");
-  const newBookAuthor = newBookDialog.querySelector("#author");
-  const newBookPages = newBookDialog.querySelector("#pages");
-  const newBookFinished = newBookDialog.querySelector("#finished-reading");
+  setTitleValidationErrors();
+  setAuthorValidationErrors();
+  setPagesValidationError();
+
+  if (!newBookForm.checkValidity()) {
+    newBookForm.reportValidity();
+    return;
+  }
+
+  const bookFinished = newBookDialog.querySelector("#finished-reading");
   addBookToLibrary(
-    newBookTitle.value,
-    newBookAuthor.value,
-    newBookPages.value,
-    newBookFinished.checked
+    title.value,
+    author.value,
+    pages.value,
+    bookFinished.checked
   );
   displayLibrary();
   newBookForm.reset();

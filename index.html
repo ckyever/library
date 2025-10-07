@@ -15,7 +15,7 @@
         <tbody class="bookshelf"></tbody>
       </table>
       <dialog class="new-book">
-        <form class="new-book-form">
+        <form class="new-book-form" novalidate>
           <h2>New Book</h2>
           <div>
             <input id="title" type="text" required placeholder="Title" />
@@ -24,7 +24,7 @@
             <input id="author" type="text" required placeholder="Author" />
           </div>
           <div>
-            <input id="pages" type="number" placeholder="Pages" />
+            <input id="pages" type="number" required placeholder="Pages" />
           </div>
           <div>
             <label for="finished-reading">Have you read it?</label>
